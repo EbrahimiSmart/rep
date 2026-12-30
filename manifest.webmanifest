@@ -1,0 +1,18 @@
+{
+  "id": "/rep/",
+  "name": "پنل نماینده اسمارت",
+  "short_name": "پنل نماینده",
+  "description": "لیست تمدید مجموعه‌های نماینده",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04080d",
+  "theme_color": "#0b131b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

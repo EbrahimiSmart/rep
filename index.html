@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b131b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="پنل نماینده">
+<title>پنل نماینده — اسمارت ایکس</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#101b26;--navy2:#1d2a38;--lime:#beff00;--lime2:#9be000;--line:#e3e8ee;--muted:#64748b;--pur:#6d28d9;--purbg:#f5f0ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#f4f6fa;color:#1d2433;font-size:14px}
+button,input,textarea,select{font:inherit}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:16px}header small{color:#9fb0c2;display:block;margin-top:2px}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(13,22,31,.04)}
+.btn{border:0;border-radius:10px;padding:9px 16px;background:linear-gradient(135deg,#c8ff26,#9be000);color:var(--navy);font-weight:700;cursor:pointer}
+.btn.ghost{background:#eef2f6;color:var(--navy2);font-weight:500}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.6;cursor:default}
+input,textarea{width:100%;border:1px solid #d5dde6;border-radius:10px;padding:9px 11px;background:#fff;outline:0}
+input:focus,textarea:focus{border-color:var(--lime2);box-shadow:0 0 0 3px rgba(190,255,0,.25)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.tile.on{border-color:var(--lime2);box-shadow:0 0 0 2px rgba(155,224,0,.35)}
+.tile div{font-size:12px;color:var(--muted)}.tile b{font-size:22px;display:block;margin-top:2px}
+.row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.row .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;cursor:pointer}
+.nm{font-weight:700;font-size:15px}.sub{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.8}
+.st{border-radius:99px;padding:3px 10px;font-size:12px;white-space:nowrap;font-weight:600}
+.st.ok{background:#dcfce7;color:#166534}.st.neg{background:#fef3c7;color:#92400e}.st.no{background:#fee2e2;color:#991b1b}.st.un{background:#ffedd5;color:#7c2d12}
+.pill{display:inline-block;background:#eef2f6;border-radius:99px;padding:1px 8px;font-size:11px;margin:2px 0 0 4px}
+.rep{background:var(--purbg);border:1px solid #e4d8ff;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:13px;line-height:1.8}
+.rep .h{color:var(--pur);font-size:11px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #d5dde6;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:#eef9d0;border-color:var(--lime2);color:#3f6212;font-weight:700}
+.muted{color:var(--muted)}.small{font-size:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:20;font-size:13px;max-width:90%}
+.login{max-width:360px;margin:60px auto}
+.err{color:#b91c1c;font-size:13px;margin-top:8px;min-height:18px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.cnt{background:var(--pur);color:#fff;border-radius:99px;padding:0 7px;font-size:11px;margin-right:4px}
+#login .sky,#login .sky2{position:absolute;inset:-50%;background-image:radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cfe,transparent),radial-gradient(1.4px 1.4px at 200px 160px,#fff,transparent),radial-gradient(1px 1px at 300px 40px,#dff,transparent),radial-gradient(1px 1px at 360px 220px,#fff,transparent);background-size:400px 260px;opacity:.55;animation:drift 120s linear infinite}
+#login .sky2{background-size:260px 200px;opacity:.3;animation-duration:80s;animation-direction:reverse}
+@keyframes drift{to{transform:translate(400px,260px)}}
+#login .planet{position:absolute;width:min(900px,170vw);aspect-ratio:1;border-radius:50%;left:50%;top:58%;transform:translateX(-50%);background:radial-gradient(circle at 50% 18%,#3a5a12 0%,#15240a 38%,#060b05 70%);box-shadow:0 -6px 60px rgba(190,255,0,.45),inset 0 22px 60px rgba(190,255,0,.35);animation:breathe 7s ease-in-out infinite}
+#login .planet::before{content:"";position:absolute;inset:0;border-radius:50%;border-top:2px solid rgba(214,255,90,.9);filter:blur(.5px)}
+@keyframes breathe{50%{box-shadow:0 -10px 90px rgba(190,255,0,.6),inset 0 26px 70px rgba(190,255,0,.45)}}
+#login .beam{position:absolute;left:-20%;right:-20%;top:38%;height:2px;background:linear-gradient(90deg,transparent,rgba(214,255,90,.9),transparent);transform:rotate(-8deg);filter:drop-shadow(0 0 6px #beff00);animation:beam 5s ease-in-out infinite;opacity:.8}
+@keyframes beam{0%,100%{opacity:.25;transform:rotate(-8deg) translateX(-6%)}50%{opacity:.95;transform:rotate(-8deg) translateX(6%)}}
+#login .orbit{position:absolute;width:520px;height:520px;max-width:120vw;max-height:120vw;border:1px dashed rgba(190,255,0,.18);border-radius:50%;left:50%;top:50%;translate:-50% -50%;animation:spin 40s linear infinite}
+#login .orbit::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#login .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:14px}
+#login .brand i{width:58px;height:58px;border-radius:16px;background:#0d161f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23beff00'%3E%3Cpath d='M8 9h6l7 11-7 11H8l7-11z'/%3E%3Cpath d='M32 9h-6l-7 11 7 11h6l-7-11z'/%3E%3C/g%3E%3C/svg%3E") center/68% no-repeat;box-shadow:0 0 0 1px rgba(190,255,0,.4),0 0 30px rgba(190,255,0,.45);animation:xglow 3.2s ease-in-out infinite}
+#login .brand span{font:300 13px/1 "Vazirmatn",sans-serif;letter-spacing:.55em;color:#cfd8e3;direction:ltr;padding-left:.55em}
+@keyframes xglow{50%{box-shadow:0 0 0 1px rgba(190,255,0,.6),0 0 26px rgba(190,255,0,.6)}}
+#login{position:fixed;inset:0;background:#04080d;overflow:hidden;color:#e6edf5;display:flex;align-items:center;justify-content:center;padding:16px}
+#login .box{position:relative;z-index:2;width:min(360px,100%);padding:26px;border-radius:18px;background:rgba(10,18,26,.72);border:1px solid rgba(190,255,0,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+#login h2{color:#fff;text-align:center;margin:0 0 4px;font-size:19px}#login .hint{color:#93a3b5;text-align:center;font-size:12px}
+#login label{color:#9fb0c2}#login input{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#fff;padding:10px 12px}
+#login .btn{width:100%;padding:11px 16px;font-size:15px;margin-top:16px}#login .err{color:#ffb4b4;text-align:center}
+header{background:linear-gradient(115deg,#0b131b 0%,#13222f 55%,#18300f 100%);box-shadow:0 6px 24px rgba(13,22,31,.25);padding:0;display:block}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--lime),transparent);opacity:.8}
+.hin{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}.hin .who{flex:1;min-width:0}
+.hin .lg{width:36px;height:36px;border-radius:10px;flex:0 0 auto;background:#0d161f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23beff00'%3E%3Cpath d='M8 9h6l7 11-7 11H8l7-11z'/%3E%3Cpath d='M32 9h-6l-7 11 7 11h6l-7-11z'/%3E%3C/g%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 0 0 1px rgba(190,255,0,.35),0 0 14px rgba(190,255,0,.3)}
+.hin .out{background:rgba(255,255,255,.06);color:#e6edf5;border:1px solid rgba(190,255,0,.25);border-radius:10px;padding:6px 14px;cursor:pointer;flex:0 0 auto}.hin .out:hover{border-color:rgba(190,255,0,.6)}
+.wrap{max-width:1100px;padding:16px}
+.months{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.mon{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;cursor:pointer;font-size:13px;color:#334155;white-space:nowrap}.mon i{font-style:normal;color:var(--muted);font-size:11px;margin-right:5px}
+.mon:hover{border-color:#b9c6d3}.mon.on{background:var(--navy);border-color:var(--navy);color:var(--lime);font-weight:700}.mon.on i{color:#c9d6b0}
+.tiles{grid-template-columns:repeat(5,1fr);margin-bottom:12px}
+.tile{position:relative;overflow:hidden;text-align:right;color:inherit;padding:12px 14px;box-shadow:0 1px 2px rgba(13,22,31,.04),0 6px 18px rgba(13,22,31,.04);transition:transform .15s}.tile:hover{transform:translateY(-1px)}
+.tile::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:var(--c)}.tile b{font-size:24px}
+.sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px}.bar{flex:1 1 180px;height:9px;border-radius:99px;background:#eef2f6;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9be000,#c8ff26)}
+.grp{font-weight:700;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}.grp::after{content:"";flex:1;height:1px;background:var(--line)}.grp i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.row{position:relative;overflow:hidden;margin:0;padding:12px 18px 12px 14px;box-shadow:0 1px 2px rgba(13,22,31,.04),0 6px 18px rgba(13,22,31,.04)}.row::before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--c)}
+.row:hover{border-color:#c5d0db}.row.open{grid-column:1/-1;border-color:var(--lime2)}
+.opt{color:#94a3b8;font-size:11px}.nms{margin-top:6px;align-items:center}.nms .chip{padding:3px 10px;font-size:12px}
+.more{color:#3f6212;font-size:12px;margin-top:8px;font-weight:500}
+@media(hover:none){.months{scrollbar-width:none}.months::-webkit-scrollbar{display:none}}
+@media(max-width:760px){.wrap{padding:12px}.tiles{grid-template-columns:repeat(6,1fr);gap:7px}.tile{grid-column:span 2;padding:10px}.tile:nth-child(-n+2){grid-column:span 3}.tile b{font-size:20px}.cards{grid-template-columns:1fr}.hin{padding:10px 12px}input,textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="toast"></div>
+<div id="root"><div class="empty">در حال باز کردن…</div></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxTWg3rIFYpv681VBT-P8j1rnAm2fg67OlruQPRsLHNQAxAMqpdljAZ0bKNV5-eJJbS1w/exec',U0='';try{var QS=new URLSearchParams(location.search);U0=(QS.get('u')||QS.get('rep')||'').slice(0,80)}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+var TOK=null,D=null,F={st:'',q:'',m:0},DR={},OPEN={},KIND={};
+var MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var PRODUCTS={A:'ارزیابی هوشمند پایه',D:'دقیق‌سازی (ارزیابی پیشرفته)',B:'باشگاه مشتریان',G:'گردونه',R:'رزرو هوشمند',W:'اسمارت وای‌فای'};
+function fa(x){return String(x).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function mName(ym){ym=Number(ym)||0;return MONTHS[(ym%100)-1]||''}
+function jFmt(d){d=String(d||'').replace(/\D/g,'');return d.length===8?fa(d.slice(0,4)+'/'+d.slice(4,6)+'/'+d.slice(6)):''}
+function rTime(r){return (r.dateInt?jFmt(r.dateInt):'')+' '+fa(String(r.ts||'').slice(11,16))}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},3200)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+/* reading again is harmless, so a lost answer is asked for once more; a report is never sent twice by itself */
+function call(fn){var args=[].slice.call(arguments,1),again=fn==='api_repData';return once();function once(){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},again?40000:60000);return fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args}),signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(!j.ok){var er=new Error(j.error||'خطا');er.app=1;throw er}return j.result},function(e){clearTimeout(tm);throw e}).catch(function(e){if(!e.app&&again){again=false;return once()}if(!e.app)throw new Error('جواب نیامد. اینترنت را نگاه کنید و دوباره امتحان کنید.');throw e})}}
+function stCls(s){return s==='تمدید شد'?'ok':s==='عدم تمدید'?'no':s==='غیرقابل تمدید'?'un':'neg'}
+
+function loginView(msg){var u=U0||ls('ruser')||'';
+  document.getElementById('root').innerHTML='<div id="login"><div class="sky"></div><div class="sky2"></div><div class="orbit"></div><div class="beam"></div><div class="planet"></div><div class="box"><div class="brand"><i></i><span>SMARTX</span></div><h2>پنل نماینده‌ها</h2><div class="hint">لیست تمدید مجموعه‌های شما</div>'+
+  '<label>نام کاربری</label><input id="lu" value="'+esc(u)+'" autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false">'+
+  '<label>رمز</label><input id="lp" type="password" inputmode="numeric" dir="ltr" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLogin()">'+
+  '<button class="btn" id="lb" onclick="doLogin()">ورود</button><div class="err" id="lerr">'+esc(msg||'')+'</div></div></div>';
+  setTimeout(function(){var p=document.getElementById(u?'lp':'lu');if(p)p.focus()},50)}
+function doLogin(){var u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value.trim(),b=document.getElementById('lb'),er=document.getElementById('lerr');
+  if(!u||!p){er.textContent='نام کاربری و رمز را بنویسید';return}
+  b.disabled=true;b.textContent='در حال ورود…';er.textContent='';
+  call('api_repLogin','',u,p).then(function(r){TOK=r.tok;ls('rtok',r.tok);ls('ruser',r.name);if(r.data)got(r.data);else load()}).catch(function(e){b.disabled=false;b.textContent='ورود';er.textContent=e.message})}
+function logout(){ls('rtok',null);ls('rdat',null);TOK=null;D=null;DR={};OPEN={};F={st:'',q:'',m:0};loginView()}
+/* the list is kept on this device until «خروج», so the next opening shows it at once and refreshes behind it */
+function keep(){ls('rdat',JSON.stringify({t:TOK,d:D,v:2}))}
+function got(d,bg){var ch=!D||JSON.stringify(D.cases)!==JSON.stringify(d.cases)||JSON.stringify(D.reports)!==JSON.stringify(d.reports);D=d;keep();if(!bg||ch){var a=document.activeElement,q=a&&a.id;if(bg&&/^(q|t_|w_|p_)/.test(q||''))drawSoon();else draw()}if(d.old)load(true,1)}
+function drawSoon(){setTimeout(function(){var a=document.activeElement;if(a&&/^(q|t_|w_|p_)/.test(a.id||''))drawSoon();else if(D)draw()},3000)}
+function load(quiet,full){var w0;if(!quiet&&!D){try{var k=JSON.parse(ls('rdat')||'null');if(k&&k.v!==2)ls('rdat',null);else if(k&&k.t===TOK&&k.d&&k.d.cases){D=k.d;draw();quiet=true}}catch(e){}}
+  if(!quiet){document.getElementById('root').innerHTML='<div class="empty" style="padding-top:60px"><div style="font-size:30px">⏳</div><div id="wt">در حال آوردن لیست شما…</div></div>';w0=setTimeout(function(){var e=document.getElementById('wt');if(e)e.textContent='کمی طول کشید؛ لیست دارد آماده می‌شود…'},7000)}
+  return call('api_repData',TOK,full?0:1).then(function(d){clearTimeout(w0);if(!TOK)return;got(d,quiet)}).catch(function(e){clearTimeout(w0);if(/وارد شوید/.test(e.message)){ls('rtok',null);ls('rdat',null);TOK=null;D=null;loginView('لطفاً دوباره وارد شوید')}else if(!quiet)document.getElementById('root').innerHTML='<div class="empty" style="padding-top:60px">'+esc(e.message)+'<br><br><button class="btn" onclick="load()">تلاش دوباره</button></div>'})}
+var ST=[['','همه','#0d161f'],['مذاکره','در مذاکره','#e69a14'],['تمدید شد','تمدید شد','#0f9d76'],['عدم تمدید','عدم تمدید','#e0475b'],['غیرقابل تمدید','غیرقابل تمدید','#94a3b8']];
+function stCol(s){for(var i=1;i<ST.length;i++)if(ST[i][0]===s)return ST[i][2];return ST[1][2]}
+function inMonth(){return D.cases.filter(function(c){return !F.m||c.due===F.m})}
+function counts(){var o={all:0};ST.forEach(function(s){if(s[0])o[s[0]]=0});inMonth().forEach(function(c){o.all++;o[c.status]=(o[c.status]||0)+1});return o}
+function pickM(m){F.m=m;draw()}
+function pickS(s){F.st=s;draw()}
+function draw(){var mb=document.querySelector('.months'),sx=mb?mb.scrollLeft:null,ms={};D.cases.forEach(function(c){ms[c.due]=(ms[c.due]||0)+1});if(F.m&&!ms[F.m])F.m=0;var o=counts(),nm=String(D.rep||'').split(' - '),who=nm.length>1?nm.slice(1).join(' - '):(D.rep||D.name);
+  var h='<header><div class="hin"><div class="lg"></div><div class="who"><b>سلام، '+esc(who)+'</b><small>لیست تمدید '+fa(D.year)+(nm.length>1?' · '+esc(nm[0]):'')+(D.later?' · فقط مذاکره‌های باز':'')+'</small></div><button class="out" onclick="logout()">خروج</button></div></header><div class="wrap">';
+  h+='<div class="months"><button class="mon'+(F.m?'':' on')+'" onclick="pickM(0)">همهٔ ماه‌ها<i>'+fa(D.cases.length)+'</i></button>'+Object.keys(ms).map(Number).sort(function(a,b){return a-b}).map(function(m){return '<button class="mon'+(F.m===m?' on':'')+'" onclick="pickM('+m+')">'+mName(m)+'<i>'+fa(ms[m])+'</i></button>'}).join('')+'</div>';
+  h+='<div class="tiles">'+ST.map(function(s){return '<button class="tile'+(F.st===s[0]?' on':'')+'" style="--c:'+s[2]+'" onclick="pickS(\''+s[0]+'\')"><div>'+s[1]+'</div><b>'+fa(s[0]?o[s[0]]:o.all)+'</b></button>'}).join('')+'</div>';
+  if(!D.later&&o.all)h+='<div class="card sum"><span><b>'+fa(o['تمدید شد'])+'</b> از '+fa(o.all)+' تمدید شده</span><div class="bar"><i style="width:'+Math.round(o['تمدید شد']/o.all*100)+'%"></i></div>'+'</div>';
+  h+='<input id="q" placeholder="جستجو: اسم مجموعه، شماره قفل یا شهر" value="'+esc(F.q)+'" oninput="F.q=this.value;drawList()">';
+  h+='<div id="lst"></div><div class="muted small" style="text-align:center;margin:20px 0">گزارش‌ها و کامنت‌های شما مستقیم برای کارشناس تمدید اسمارت ایکس فرستاده می‌شود.</div></div>';
+  document.getElementById('root').innerHTML=h;mb=document.querySelector('.months');if(sx!==null)mb.scrollLeft=sx;drawList()}
+function drawList(){if(!D)return;NMS=[];var rs={};D.reports.forEach(function(r){(rs[r.key]=rs[r.key]||[]).push(r)});
+  var q=F.q.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).trim();
+  var list=inMonth().filter(function(c){return (!F.st||c.status===F.st)&&(!q||(c.branch+' '+c.brand+' '+c.lock+' '+c.city).indexOf(q)>=0)}).sort(function(a,b){return a.due-b.due||String(a.branch).localeCompare(String(b.branch),'fa')});
+  var h=list.length?'':'<div class="empty">مجموعه‌ای پیدا نشد.</div>';
+  var gm=0;list.forEach(function(c){if(c.due!==gm){if(gm)h+='</div>';gm=c.due;h+='<div class="grp">'+mName(gm)+' '+fa(Math.floor(gm/100))+'<i>'+fa(list.filter(function(x){return x.due===gm}).length)+' مجموعه</i></div><div class="cards">'}var my=(rs[c.key]||[]).slice().sort(function(a,b){return a.ts<b.ts?1:-1}),open=OPEN[c.key];
+    h+='<div class="row'+(open?' open':'')+'" style="--c:'+stCol(c.status)+'"><div class="top" onclick="tog(\''+c.key+'\')"><div><div class="nm">'+esc(c.branch||c.brand)+(my.length?'<span class="cnt">💬 '+fa(my.length)+'</span>':'')+'</div>'+
+      '<div class="sub">قفل '+fa(c.lock)+(c.city?' · '+esc(c.city):'')+'<br>'+String(c.prod||'').split(',').filter(Boolean).map(function(p){p=p.trim();return '<span class="pill">'+esc(PRODUCTS[p]||p)+'</span>'}).join('')+'</div></div>'+
+      '<div style="text-align:left"><span class="st '+stCls(c.status)+'">'+esc(c.status)+'</span>'+(c.reason?'<div class="sub">'+esc(c.reason)+'</div>':'')+(c.renewedMonth?'<div class="sub">تمدید: '+mName(c.renewedMonth)+'</div>':'')+'</div></div>';
+    if(!open)h+='<div class="more" style="cursor:pointer" onclick="tog(\''+c.key+'\')">ثبت تماس یا کامنت ‹</div>';
+    if(open){var k=KIND[c.key]||'تماس';
+      h+='<div style="border-top:1px dashed var(--line);margin-top:10px;padding-top:8px"><div class="chips"><span class="chip'+(k==='تماس'?' on':'')+'" onclick="KIND[\''+c.key+'\']=\'تماس\';drawList()">📞 گزارش تماس با مشتری</span><span class="chip'+(k==='کامنت'?' on':'')+'" onclick="KIND[\''+c.key+'\']=\'کامنت\';drawList()">💬 کامنت</span></div>'+
+        '<label>'+(k==='تماس'?'تماس‌گیرنده (شما یا همکارتان)':'نام شما')+' <span class="opt">اختیاری</span></label><input id="w_'+c.key+'" autocomplete="off" value="'+esc(DR['w_'+c.key]||'')+'" oninput="DR[this.id]=this.value" placeholder="مثلاً خانم احمدی">'+names(c,'who','w_')+
+        (k==='تماس'?'<label>با چه کسی صحبت شد؟ <span class="opt">اختیاری</span></label><input id="p_'+c.key+'" autocomplete="off" value="'+esc(DR['p_'+c.key]||'')+'" oninput="DR[this.id]=this.value" placeholder="مثلاً آقای رضایی، مدیر مجموعه">'+names(c,'contact','p_'):'')+
+        '<label>'+(k==='تماس'?'نتیجهٔ تماس':'متن کامنت')+'</label><textarea id="t_'+c.key+'" rows="3" oninput="DR[this.id]=this.value" placeholder="'+(k==='تماس'?'مثلاً: تأیید تمدید دادند، پیش‌فاکتور فرستاده شد':'مثلاً: مدیر مجموعه عوض شده')+'">'+esc(DR['t_'+c.key]||'')+'</textarea>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="muted small">فقط کارشناس اسمارت ایکس این را می‌بیند.</span><button class="btn" id="b_'+c.key+'" onclick="send(\''+c.key+'\')">ثبت</button></div>';
+      if(my.length)h+='<div style="margin-top:10px"><div class="muted small">گزارش‌های قبلی شما:</div>'+my.map(function(r){return '<div class="rep"><div class="h">'+(r.kind==='تماس'?'📞 تماس':'💬 کامنت')+' · '+rTime(r)+(r.who?' · '+(r.kind==='تماس'?'تماس‌گیرنده: ':'')+esc(r.who):'')+(r.contact?' · با: '+esc(r.contact):'')+'</div>'+esc(r.text)+'</div>'}).join('')+'</div>';
+      h+='</div>'}
+    h+='</div>'});if(gm)h+='</div>';
+  document.getElementById('lst').innerHTML=h}
+/* names written before, one tap to use again: callers from all my reports, contacts only from the same collection or brand */
+var NMS=[];
+function names(c,f,pre){var br={};D.cases.forEach(function(x){if(x.key===c.key||x.lock===c.lock||(c.brand&&x.brand===c.brand))br[x.key]=1});var seen={},l=[];D.reports.slice().sort(function(a,b){return a.ts<b.ts?1:-1}).forEach(function(r){var n=String(r[f]||'').trim();if(!n||seen[n]||(f==='contact'&&!br[r.key]))return;seen[n]=1;l.push(n)});l=l.slice(0,6);
+  return l.length?'<div class="chips nms"><span class="muted small">قبلاً نوشته‌اید:</span>'+l.map(function(n){NMS.push([pre+c.key,n]);return '<button type="button" class="chip" onclick="useName('+(NMS.length-1)+')">'+esc(n)+'</button>'}).join('')+'</div>':''}
+function useName(i){var x=NMS[i],e=document.getElementById(x[0]);if(e){e.value=x[1];DR[x[0]]=x[1]}}
+function tog(k){OPEN[k]=!OPEN[k];drawList()}
+function send(key){var pe=document.getElementById('p_'+key),t=document.getElementById('t_'+key),w=document.getElementById('w_'+key),b=document.getElementById('b_'+key);var txt=t.value.trim();if(!txt){toast('متن را بنویسید');return}
+  b.disabled=true;b.textContent='⏳ در حال ثبت…';
+  call('api_repReport',TOK,key,KIND[key]||'تماس',w.value.trim(),txt,pe?pe.value.trim():'').then(function(r){delete DR['t_'+key];delete DR['w_'+key];delete DR['p_'+key];D.reports.push(r);keep();toast('ثبت شد ✅');drawList()}).catch(function(e){b.disabled=false;b.textContent='ثبت';toast('ثبت نشد: '+e.message);if(/وارد شوید/.test(e.message))setTimeout(logout,1500)})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&TOK&&D)load(true)});
+TOK=ls('rtok');if(U0&&ls('ruser')&&ls('ruser').replace(/\s/g,'')!==U0.replace(/\s/g,'')){TOK=null;ls('rtok',null);ls('rdat',null)}
+if(TOK)load();else loginView();
+</script></body></html>
