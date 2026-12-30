@@ -89,7 +89,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .ans{background:#f3fbe4;border-color:#d5ecaa}.ans .h{color:#3f6212}.ans.new{border:2px solid var(--lime2)}.rep .tx{white-space:pre-wrap}
 .cnt.nw{background:var(--lime);color:var(--navy);font-weight:700}.end{margin-top:5px;font-size:12px;color:#334155;line-height:1.9}.end b{font-weight:700}
 .news{border:2px solid var(--lime2);background:#fbfff2}.news a{display:block;padding:8px 0;border-top:1px solid #e4f2c4;color:inherit;text-decoration:none;cursor:pointer}
-@media(max-width:480px){.hin .ins,.hin .out{padding:6px 10px;font-size:12px}}
+@media(max-width:480px){.hin .lbl{display:none}.hin{gap:7px}.hin .ins,.hin .out{padding:6px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="toast"></div>
@@ -143,6 +143,16 @@ function doLogin(){var u=document.getElementById('lu').value.trim(),p=document.g
   if(!u||!p){er.textContent='نام کاربری و رمز را بنویسید';return}
   b.disabled=true;b.textContent='در حال ورود…';er.textContent='';
   call('api_repLogin','',u,p).then(function(r){TOK=r.tok;ls('rtok',r.tok);ls('ruser',r.name);if(r.data)got(r.data);else load()}).catch(function(e){b.disabled=false;b.textContent='ورود';er.textContent=e.message})}
+/* own password */
+function pwOpen(){insClose();var d=document.createElement('div');d.id='insBox';d.addEventListener('click',function(e){if(e.target===d&&!pwGo.b)insClose()});
+  var f=function(id,t,ac){return '<label class="small" style="display:block;margin:12px 0 4px">'+t+'</label><input id="'+id+'" type="password" inputmode="numeric" maxlength="20" dir="ltr" autocomplete="'+ac+'" style="width:100%" onkeydown="if(event.key===\'Enter\')pwGo()">'};
+  d.innerHTML='<div class="qnc" style="max-width:380px"><div class="th"><b style="font-size:16px">🔑 تغییر رمز</b><button class="btn ghost sm" onclick="insClose()">بستن ✕</button></div>'+f('pw0','رمز فعلی','current-password')+f('pw1','رمز جدید (۶ تا ۱۲ رقم)','new-password')+f('pw2','تکرار رمز جدید','new-password')+
+    '<label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" style="width:auto" onchange="var t=this.checked?\'text\':\'password\';[\'pw0\',\'pw1\',\'pw2\'].forEach(function(i){document.getElementById(i).type=t})"> نمایش رمزها</label>'+
+    '<div class="muted small" style="margin-top:10px;line-height:1.9">رمز جدید برای پشتیبانی اسمارت ایکس هم نمایش داده می‌شود؛ رمز بانکی یا شخصی‌تان را نگذارید.</div><div id="pwe" class="small" style="color:#c0263b;min-height:1.8em;margin-top:6px"></div><button class="btn" id="pwg" style="width:100%" onclick="pwGo()">ثبت رمز جدید</button></div>';
+  document.body.appendChild(d);document.getElementById('pw0').focus()}
+function pwNum(id){return document.getElementById(id).value.trim().replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)}).replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)})}
+function pwGo(){if(pwGo.b)return;var o=pwNum('pw0'),n=pwNum('pw1'),e=document.getElementById('pwe'),b=document.getElementById('pwg'),no=!o?'رمز فعلی را بنویسید':!/^\d{6,12}$/.test(n)?'رمز جدید باید ۶ تا ۱۲ رقم باشد (فقط عدد)':n!==pwNum('pw2')?'تکرار رمز با رمز جدید یکی نیست':'';e.textContent=no;if(no)return;
+  pwGo.b=1;b.disabled=true;b.textContent='⏳ در حال ثبت…';call('api_repPass',TOK,o,n).then(function(r){pwGo.b=0;TOK=r.tok;ls('rtok',r.tok);keep();insClose();toast('رمز شما عوض شد ✅ از این به بعد با رمز جدید وارد شوید')}).catch(function(x){pwGo.b=0;b.disabled=false;b.textContent='ثبت رمز جدید';e.textContent=x.message})}
 function logout(){ls('rtok',null);ls('rdat',null);TOK=null;D=null;DR={};OPEN={};F={st:'',q:'',m:0};loginView()}
 /* the list is kept on this device until «خروج», so the next opening shows it at once and refreshes behind it */
 function keep(){ls('rdat',JSON.stringify({t:TOK,d:D,v:3}))}
@@ -169,7 +179,7 @@ function edGo(id,del){if(!del&&!ED.t.trim()){toast('متن را بنویسید')
 function drawSoon(){setTimeout(function(){var a=document.activeElement;if(a&&/^(q|t_|w_|p_|e_)/.test(a.id||''))drawSoon();else if(D)draw()},3000)}
 function load(quiet,full){var w0;if(!quiet&&!D){try{var k=JSON.parse(ls('rdat')||'null');if(k&&k.v!==3)ls('rdat',null);else if(k&&k.t===TOK&&k.d&&k.d.cases){D=k.d;draw();quiet=true}}catch(e){}}
   if(!quiet){document.getElementById('root').innerHTML='<div class="empty" style="padding-top:60px"><div style="font-size:30px">⏳</div><div id="wt">در حال آوردن لیست شما…</div></div>';w0=setTimeout(function(){var e=document.getElementById('wt');if(e)e.textContent='کمی طول کشید؛ لیست دارد آماده می‌شود…'},7000)}
-  return call('api_repData',TOK,full?0:1).then(function(d){clearTimeout(w0);if(!TOK)return;got(d,quiet)}).catch(function(e){clearTimeout(w0);if(/وارد شوید/.test(e.message)){ls('rtok',null);ls('rdat',null);TOK=null;D=null;loginView('لطفاً دوباره وارد شوید')}else if(!quiet)document.getElementById('root').innerHTML='<div class="empty" style="padding-top:60px">'+esc(e.message)+'<br><br><button class="btn" onclick="load()">تلاش دوباره</button></div>'})}
+  var tk=TOK;return call('api_repData',TOK,full?0:1).then(function(d){clearTimeout(w0);if(!TOK)return;got(d,quiet)}).catch(function(e){clearTimeout(w0);if(TOK&&tk!==TOK)return;if(/وارد شوید/.test(e.message)){ls('rtok',null);ls('rdat',null);TOK=null;D=null;loginView('لطفاً دوباره وارد شوید')}else if(!quiet)document.getElementById('root').innerHTML='<div class="empty" style="padding-top:60px">'+esc(e.message)+'<br><br><button class="btn" onclick="load()">تلاش دوباره</button></div>'})}
 var ST=[['','همه','#0d161f'],['مذاکره','در مذاکره','#e69a14'],['تمدید شد','تمدید شد','#0f9d76'],['عدم تمدید','عدم تمدید','#e0475b'],['غیرقابل تمدید','غیرقابل تمدید','#94a3b8']];
 function stCol(s){for(var i=1;i<ST.length;i++)if(ST[i][0]===s)return ST[i][2];return ST[1][2]}
 function inMonth(){return D.cases.filter(function(c){return !F.m||c.due===F.m})}
@@ -184,7 +194,7 @@ function pickS(s){F.st=s;draw()}
 var PLACES='آذربایجان شرقی|آذربایجان غربی|اردبیل|اصفهان|البرز|ایلام|بوشهر|تهران|چهارمحال و بختیاری|چهارمحال|خراسان رضوی|خراسان شمالی|خراسان جنوبی|خراسان|خوزستان|زنجان|سمنان|سیستان و بلوچستان|سیستان|فارس|قزوین|قم|کردستان|کرمان|کرمانشاه|کهگیلویه و بویراحمد|گلستان|گیلان|لرستان|مازندران|مرکزی|هرمزگان|همدان|یزد|اراک|ارومیه|اهواز|بندرعباس|بندر عباس|بیرجند|بجنورد|تبریز|خرم آباد|رشت|زاهدان|ساری|سنندج|شهرکرد|شیراز|کاشان|کرج|کیش|گرگان|مشهد|یاسوج|آبادان|دزفول|بابل|آمل|قشم'.split('|');
 function repNm(r){var x=String(r||'').split(/\s+[-ـ–]\s+/);if(x.length<2)return [String(r||'')];var isP=function(s){return PLACES.indexOf(s.replace(/\u200c/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک').trim())>=0},a=x[0].trim(),b=x.slice(1).join(' - ').trim();return !isP(a)&&isP(b)?[b,a]:[a,b]}
 function draw(){var mb=document.querySelector('.months'),sx=mb?mb.scrollLeft:null,ms={};D.cases.forEach(function(c){ms[c.due]=(ms[c.due]||0)+1});if(F.m&&!ms[F.m])F.m=0;var o=counts(),nm=repNm(D.rep),who=nm.length>1?nm[1]:(D.rep||D.name);
-  var h='<header><div class="hin"><div class="lg"></div><div class="who"><b>سلام، '+esc(who)+'</b><small>لیست تمدید '+fa(D.year)+(nm.length>1?' · '+esc(nm[0]):'')+(D.later?' · فقط مذاکره‌های باز':'')+'</small></div>'+(insApp()?'':'<button class="ins" onclick="insOpen()">📲 نصب اپ</button>')+'<button class="out" onclick="logout()">خروج</button></div></header><div class="wrap">';
+  var h='<header><div class="hin"><div class="lg"></div><div class="who"><b>سلام، '+esc(who)+'</b><small>لیست تمدید '+fa(D.year)+(nm.length>1?' · '+esc(nm[0]):'')+(D.later?' · فقط مذاکره‌های باز':'')+'</small></div>'+(insApp()?'':'<button class="ins" onclick="insOpen()">📲 نصب اپ</button>')+'<button class="ins" id="pwb" onclick="pwOpen()">🔑 <span class="lbl">تغییر </span>رمز</button><button class="out" onclick="logout()">خروج</button></div></header><div class="wrap">';
   h+=newsHtml()+'<div class="months"><button class="mon'+(F.m?'':' on')+'" onclick="pickM(0)">همهٔ ماه‌ها<i>'+fa(D.cases.length)+'</i></button>'+Object.keys(ms).map(Number).sort(function(a,b){return a-b}).map(function(m){return '<button class="mon'+(F.m===m?' on':'')+'" onclick="pickM('+m+')">'+mName(m)+'<i>'+fa(ms[m])+'</i></button>'}).join('')+'</div>';
   h+='<div class="tiles">'+ST.map(function(s){return '<button class="tile'+(F.st===s[0]?' on':'')+'" style="--c:'+s[2]+'" onclick="pickS(\''+s[0]+'\')"><div>'+s[1]+'</div><b>'+fa(s[0]?o[s[0]]:o.all)+'</b></button>'}).join('')+'</div>';
   if(!D.later&&o.all)h+=pctHtml();
