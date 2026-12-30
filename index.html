@@ -73,7 +73,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .tiles{grid-template-columns:repeat(5,1fr);margin-bottom:12px}
 .tile{position:relative;overflow:hidden;text-align:right;color:inherit;padding:12px 14px;box-shadow:0 1px 2px rgba(13,22,31,.04),0 6px 18px rgba(13,22,31,.04);transition:transform .15s}.tile:hover{transform:translateY(-1px)}
 .tile::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:var(--c)}.tile b{font-size:24px}
-.sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px}.bar{flex:1 1 180px;height:9px;border-radius:99px;background:#eef2f6;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9be000,#c8ff26)}
+.pc small{display:block;color:var(--muted);font-size:12px}.pc b{font-size:24px;line-height:1.5}.pcr{flex:1 1 220px;min-width:0}.pcr .bar{flex:none;width:100%}.sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px}.bar{flex:1 1 180px;height:9px;border-radius:99px;background:#eef2f6;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9be000,#c8ff26)}
 .grp{font-weight:700;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}.grp::after{content:"";flex:1;height:1px;background:var(--line)}.grp i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .row{position:relative;overflow:hidden;margin:0;padding:12px 18px 12px 14px;box-shadow:0 1px 2px rgba(13,22,31,.04),0 6px 18px rgba(13,22,31,.04)}.row::before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--c)}
@@ -145,7 +145,7 @@ function doLogin(){var u=document.getElementById('lu').value.trim(),p=document.g
   call('api_repLogin','',u,p).then(function(r){TOK=r.tok;ls('rtok',r.tok);ls('ruser',r.name);if(r.data)got(r.data);else load()}).catch(function(e){b.disabled=false;b.textContent='ورود';er.textContent=e.message})}
 function logout(){ls('rtok',null);ls('rdat',null);TOK=null;D=null;DR={};OPEN={};F={st:'',q:'',m:0};loginView()}
 /* the list is kept on this device until «خروج», so the next opening shows it at once and refreshes behind it */
-function keep(){ls('rdat',JSON.stringify({t:TOK,d:D,v:2}))}
+function keep(){ls('rdat',JSON.stringify({t:TOK,d:D,v:3}))}
 function got(d,bg){var ch=!D||JSON.stringify(D.cases)!==JSON.stringify(d.cases)||JSON.stringify(D.reports)!==JSON.stringify(d.reports);(d.reports||[]).forEach(function(r){if(READ[r.id])r.un=0});D=d;keep();if(!bg||ch){var a=document.activeElement,q=a&&a.id;if(bg&&/^(q|t_|w_|p_|e_)/.test(q||''))drawSoon();else draw()}if(d.old)load(true,1)}
 /* our answers to the rep: shown on top until the collection is opened */
 var READ={},HOT={};
@@ -167,12 +167,16 @@ function edOpen(id,del){var r=D.reports.filter(function(x){return x.id===id})[0]
 function edGo(id,del){if(!del&&!ED.t.trim()){toast('متن را بنویسید');return}var b=document.getElementById('e_y');b.disabled=true;b.textContent=del?'⏳ در حال پاک کردن…':'⏳ در حال ذخیره…';
   call('api_repEdit',TOK,id,del?1:0,ED.t.trim(),ED.w.trim(),ED.p.trim()).then(function(r){ED=null;D.reports=r.gone?D.reports.filter(function(x){return x.id!==id}):D.reports.map(function(x){return x.id===id?r:x});keep();toast(del?'پاک شد ✅':'ذخیره شد ✅');drawList()}).catch(function(e){toast((del?'پاک نشد: ':'ذخیره نشد: ')+e.message);drawList();if(/وارد شوید/.test(e.message))setTimeout(logout,1500)})}
 function drawSoon(){setTimeout(function(){var a=document.activeElement;if(a&&/^(q|t_|w_|p_|e_)/.test(a.id||''))drawSoon();else if(D)draw()},3000)}
-function load(quiet,full){var w0;if(!quiet&&!D){try{var k=JSON.parse(ls('rdat')||'null');if(k&&k.v!==2)ls('rdat',null);else if(k&&k.t===TOK&&k.d&&k.d.cases){D=k.d;draw();quiet=true}}catch(e){}}
+function load(quiet,full){var w0;if(!quiet&&!D){try{var k=JSON.parse(ls('rdat')||'null');if(k&&k.v!==3)ls('rdat',null);else if(k&&k.t===TOK&&k.d&&k.d.cases){D=k.d;draw();quiet=true}}catch(e){}}
   if(!quiet){document.getElementById('root').innerHTML='<div class="empty" style="padding-top:60px"><div style="font-size:30px">⏳</div><div id="wt">در حال آوردن لیست شما…</div></div>';w0=setTimeout(function(){var e=document.getElementById('wt');if(e)e.textContent='کمی طول کشید؛ لیست دارد آماده می‌شود…'},7000)}
   return call('api_repData',TOK,full?0:1).then(function(d){clearTimeout(w0);if(!TOK)return;got(d,quiet)}).catch(function(e){clearTimeout(w0);if(/وارد شوید/.test(e.message)){ls('rtok',null);ls('rdat',null);TOK=null;D=null;loginView('لطفاً دوباره وارد شوید')}else if(!quiet)document.getElementById('root').innerHTML='<div class="empty" style="padding-top:60px">'+esc(e.message)+'<br><br><button class="btn" onclick="load()">تلاش دوباره</button></div>'})}
 var ST=[['','همه','#0d161f'],['مذاکره','در مذاکره','#e69a14'],['تمدید شد','تمدید شد','#0f9d76'],['عدم تمدید','عدم تمدید','#e0475b'],['غیرقابل تمدید','غیرقابل تمدید','#94a3b8']];
 function stCol(s){for(var i=1;i<ST.length;i++)if(ST[i][0]===s)return ST[i][2];return ST[1][2]}
 function inMonth(){return D.cases.filter(function(c){return !F.m||c.due===F.m})}
+/* renewed ÷ renewable, exactly as the team counts it: «غیرقابل تمدید» and files marked x are left out */
+function repPct(){var r={ren:0,base:0,x:0,un:0};inMonth().forEach(function(c){if(c.x){r.x++;return}if(c.status==='غیرقابل تمدید'){r.un++;return}r.base++;if(c.status==='تمدید شد')r.ren++});r.p=r.base?Math.round(r.ren*1000/r.base)/10:null;return r}
+function pctHtml(){var r=repPct();if(r.p===null)return '<div class="card sum"><span class="muted">'+(F.m?'در این ماه ':'')+'مجموعهٔ قابل تمدید ندارید.</span></div>';var out=[r.un?fa(r.un)+' غیرقابل تمدید':'',r.x?fa(r.x)+' مجموعهٔ سال‌های قبل یا منتقل‌شده':''].filter(Boolean).join(' و ');
+  return '<div class="card sum"><span class="pc"><small>درصد تمدید '+(F.m?mName(F.m):'همهٔ ماه‌ها')+'</small><b>'+fa(String(r.p).replace('.','٫'))+'٪</b></span><div class="pcr"><div class="bar"><i style="width:'+Math.min(100,r.p)+'%"></i></div><div class="muted small" style="margin-top:6px"><b>'+fa(r.ren)+'</b> تمدید از <b>'+fa(r.base)+'</b> قابل تمدید'+(out?' <span style="white-space:normal">('+out+' در درصد حساب نمی‌شود)</span>':'')+'</div></div></div>'}
 function counts(){var o={all:0};ST.forEach(function(s){if(s[0])o[s[0]]=0});inMonth().forEach(function(c){o.all++;o[c.status]=(o[c.status]||0)+1});return o}
 function pickM(m){F.m=m;draw()}
 function pickS(s){F.st=s;draw()}
@@ -183,7 +187,7 @@ function draw(){var mb=document.querySelector('.months'),sx=mb?mb.scrollLeft:nul
   var h='<header><div class="hin"><div class="lg"></div><div class="who"><b>سلام، '+esc(who)+'</b><small>لیست تمدید '+fa(D.year)+(nm.length>1?' · '+esc(nm[0]):'')+(D.later?' · فقط مذاکره‌های باز':'')+'</small></div>'+(insApp()?'':'<button class="ins" onclick="insOpen()">📲 نصب اپ</button>')+'<button class="out" onclick="logout()">خروج</button></div></header><div class="wrap">';
   h+=newsHtml()+'<div class="months"><button class="mon'+(F.m?'':' on')+'" onclick="pickM(0)">همهٔ ماه‌ها<i>'+fa(D.cases.length)+'</i></button>'+Object.keys(ms).map(Number).sort(function(a,b){return a-b}).map(function(m){return '<button class="mon'+(F.m===m?' on':'')+'" onclick="pickM('+m+')">'+mName(m)+'<i>'+fa(ms[m])+'</i></button>'}).join('')+'</div>';
   h+='<div class="tiles">'+ST.map(function(s){return '<button class="tile'+(F.st===s[0]?' on':'')+'" style="--c:'+s[2]+'" onclick="pickS(\''+s[0]+'\')"><div>'+s[1]+'</div><b>'+fa(s[0]?o[s[0]]:o.all)+'</b></button>'}).join('')+'</div>';
-  if(!D.later&&o.all)h+='<div class="card sum"><span><b>'+fa(o['تمدید شد'])+'</b> از '+fa(o.all)+' تمدید شده</span><div class="bar"><i style="width:'+Math.round(o['تمدید شد']/o.all*100)+'%"></i></div>'+'</div>';
+  if(!D.later&&o.all)h+=pctHtml();
   h+='<input id="q" placeholder="جستجو: اسم مجموعه، شماره قفل یا شهر" value="'+esc(F.q)+'" oninput="F.q=this.value;drawList()">';
   h+='<div id="lst"></div><div class="muted small" style="text-align:center;margin:20px 0">گزارش‌ها و کامنت‌های شما مستقیم برای کارشناس تمدید اسمارت ایکس فرستاده می‌شود.</div></div>';
   document.getElementById('root').innerHTML=h;mb=document.querySelector('.months');if(sx!==null)mb.scrollLeft=sx;drawList()}
